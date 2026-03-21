@@ -183,18 +183,16 @@ export default class MonitorScreen extends EventEmitter {
         };
 
         // Set iframe attributes
-        // PROD
-        iframe.src = 'https://os.henryheffernan.com/';
+        // Load portfolio page on monitor screen
+        iframe.src = '../portfolio-screen.html';
         /**
-         * Use dev server is query params are present
+         * Use production server if prod param is present
          *
-         * Warning: This will not work unless the dev server is running on localhost:3000
-         * Also running the dev server causes browsers to freak out over unsecure connections
-         * in the iframe, so it will flag a ton of issues.
+         * For production, set iframe.src to your actual OS domain
          */
         const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.has('dev')) {
-            iframe.src = 'http://localhost:3000/';
+        if (urlParams.has('prod')) {
+            iframe.src = 'https://os.prashantsbisht.com/';
         }
         iframe.style.width = this.screenSize.width + 'px';
         iframe.style.height = this.screenSize.height + 'px';

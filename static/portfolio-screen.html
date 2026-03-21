@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prashant Bisht - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0a0e27;
+            color: #e0e0e0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            overflow: hidden;
+        }
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+        .sidebar {
+            width: 180px;
+            background: linear-gradient(135deg, #1a1f3a 0%, #16213e 100%);
+            border-right: 2px solid #00ff88;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        .nav-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+            color: #888;
+            font-weight: bold;
+        }
+        .nav-item:hover {
+            background-color: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            border-left-color: #00ff88;
+        }
+        .nav-item.active {
+            background-color: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border-left-color: #00ff88;
+        }
+        .content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            background: linear-gradient(to bottom, #0a0e27, #151932);
+        }
+        .page {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        h1 {
+            color: #00ff88;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #00ff88;
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #00ff88;
+            padding-bottom: 8px;
+        }
+        h3 {
+            color: #ffaa00;
+            font-size: 14px;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #00ff88;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .description {
+            color: #a0a0a0;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .links {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .link-btn {
+            background-color: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            padding: 8px 15px;
+            text-decoration: none;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+        .link-btn:hover {
+            background-color: rgba(0, 255, 136, 0.3);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .skill-tag {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+            padding: 8px 12px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .project-card {
+            background: rgba(255, 170, 0, 0.05);
+            border: 1px solid #ffaa00;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 3px;
+        }
+        .project-card h3 {
+            margin-top: 0;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-box {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            padding: 15px;
+            border-radius: 3px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 24px;
+            color: #00ff88;
+            font-weight: bold;
+        }
+        .stat-label {
+            color: #888;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+        a {
+            color: #00ff88;
+            text-decoration: none;
+        }
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 8px;
+            border: 2px solid #00ff88;
+            margin: 20px 0;
+            object-fit: cover;
+        }
+        .section-divider {
+            border-top: 1px solid #00ff88;
+            margin: 20px 0;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="nav-item active" onclick="showPage('home')">[ HOME ]</div>
+            <div class="nav-item" onclick="showPage('about')">[ ABOUT ]</div>
+            <div class="nav-item" onclick="showPage('experience')">[ EXPERIENCE ]</div>
+            <div class="nav-item" onclick="showPage('projects')">[ PROJECTS ]</div>
+            <div class="nav-item" onclick="showPage('skills')">[ SKILLS ]</div>
+            <div class="nav-item" onclick="showPage('coding')">[ CODING ]</div>
+            <div class="nav-item" onclick="showPage('contact')">[ CONTACT ]</div>
+        </div>
+
+        <div class="content">
+            <!-- HOME PAGE -->
+            <div id="home" class="page active">
+                <h1>> PRASHANT S BISHT</h1>
+                <p class="subtitle">$ B.Tech CSE (AI & ML) | Full-Stack Developer</p>
+                <div class="section-divider"></div>
+                <p class="description">Welcome to my digital portfolio. I'm a passionate developer and competitive programmer with expertise in AI/ML, full-stack development, and data structures. Explore my projects, skills, and coding profiles below.</p>
+                <div class="links">
+                    <a href="https://www.linkedin.com/in/prashant-s-bisht-27b846227/" class="link-btn" target="_blank">LinkedIn →</a>
+                    <a href="https://github.com/prashant2007-wq" class="link-btn" target="_blank">GitHub →</a>
+                    <a href="https://leetcode.com/u/xOIeZFMItu/" class="link-btn" target="_blank">LeetCode →</a>
+                    <a href="https://www.codechef.com/users/praxxnnt_06" class="link-btn" target="_blank">CodeChef →</a>
+                    <a href="https://codeforces.com/profile/praxxnnt067" class="link-btn" target="_blank">Codeforces →</a>
+                </div>
+                <div class="section-divider"></div>
+                <h2>QUICK STATS</h2>
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Projects Built</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">DSA Problems Solved</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABOUT PAGE -->
+            <div id="about" class="page">
+                <h1>> ABOUT ME</h1>
+                <div class="section-divider"></div>
+                
+                <img src="../images/profile.jpg" alt="Prashant Bisht" class="profile-img">
+
+                <h2>EDUCATION</h2>
+                <h3>Bachelor of Technology (AI & ML)</h3>
+                <p class="subtitle">RISHIHOOD UNIVERSITY | 2025 - 2029</p>
+                <p class="description">Pursuing B.Tech in Computer Science with specialization in Artificial Intelligence & Machine Learning. Focused on building strong fundamentals in algorithms, data structures, and AI/ML technologies.</p>
+                
+                <h3>Intermediate (Class XII)</h3>
+                <p class="subtitle">NEW ERA SCHOOL | 2024 - 2025</p>
+                <p class="description">Grade: 80.4%</p>
+
+                <h2>BACKGROUND</h2>
+                <p class="description">As a passionate developer and competitive programmer, I've dedicated myself to mastering algorithms, system design, and modern web technologies. My journey involves solving complex problems, building scalable applications, and continuously learning new technologies in the AI/ML domain. I'm committed to creating impactful solutions and contributing to the developer community.</p>
+            </div>
+
+            <!-- EXPERIENCE PAGE -->
+            <div id="experience" class="page">
+                <h1>> PROFESSIONAL EXPERIENCE</h1>
+                <div class="section-divider"></div>
+
+                <div class="project-card">
+                    <h3>🚀 Frontend Developer</h3>
+                    <p class="subtitle">EduLinkUp · Internship</p>
+                    <p class="subtitle">Feb 2026 - Present · 2 mos | Remote</p>
+                    <p class="description">Developing responsive and user-friendly frontend interfaces for an educational linking platform. Collaborating with design and backend teams to deliver seamless user experiences.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>📊 Project Administrator & Contributor</h3>
+                    <p class="subtitle">Data Science Club, VIT Bhopal · DSCWoC'26</p>
+                    <p class="subtitle">Jan 2026 - Present · 3 mos | Remote</p>
+                    <p class="description">Leading and contributing to data science projects as part of Data Science Club Winter of Code. Managing project timelines, reviewing contributions, and mentoring contributors.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>🛰️ Product Team Member</h3>
+                    <p class="subtitle">Society for Aerospace and Space Technology · Full-time</p>
+                    <p class="subtitle">Nov 2025 - Present · 5 mos</p>
+                    <p class="description">Active member of the product team, contributing to aerospace and space technology initiatives. Involved in designing and developing innovative solutions for space-related challenges.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>👩‍💻 Project Administrator & Contributor</h3>
+                    <p class="subtitle">GirlScript Summer of Code</p>
+                    <p class="subtitle">Aug 2025 - Dec 2025 · 5 mos | Remote (Administrator) | Jul 2025 - Dec 2025 · 6 mos (Contributor)</p>
+                    <p class="description">Served as Project Administrator for GSSoC'25, managing open-source projects and guiding contributors. Also contributed as an active GSSoC contributor, implementing features and fixing bugs.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>🔵 Google Student Ambassador</h3>
+                    <p class="subtitle">Google · Part-time</p>
+                    <p class="subtitle">Aug 2025 - Dec 2025 · 5 mos</p>
+                    <p class="description">Promoted Google technologies and programs within the student community. Organized workshops, conducted awareness sessions, and fostered innovation among peers.</p>
+                </div>
+
+                <h2>ACHIEVEMENTS & HIGHLIGHTS</h2>
+                <div class="project-card">
+                    <h3>🏆 Big Code Advancement</h3>
+                    <p class="subtitle">Participated in Big Code Competition</p>
+                    <p class="description">Advanced to Round 1 (As of March 21, 2026) in a competitive programming competition, showcasing strong algorithmic problem-solving skills and code optimization abilities.</p>
+                </div>
+            </div>
+            <div id="projects" class="page">
+                <h1>> FEATURED PROJECTS</h1>
+                <div class="section-divider"></div>
+
+                <div class="project-card">
+                    <h3>Phishing Detection System</h3>
+                    <p class="subtitle">AI-Based URL Maliciousness Detection</p>
+                    <p class="description">An intelligent system that helps users identify whether a URL is malicious (phishing) or safe. Built with machine learning algorithms to analyze URL patterns, domain information, and content features for accurate classification.</p>
+                    <div class="links">
+                        <a href="https://github.com/prashant2007-wq/phishing-detection" class="link-btn" target="_blank">GitHub</a>
+                        <a href="https://phishing-detection-6yci.vercel.app/" class="link-btn" target="_blank">Live Demo →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Aadhar Enrollment Analytics Dashboard</h3>
+                    <p class="subtitle">Data Analysis & Predictive Insights</p>
+                    <p class="description">Comprehensive analytics platform that identifies meaningful patterns, trends, anomalies, and predictive indicators in Aadhar enrollment and update data. Translates actionable solution frameworks supporting informed decision-making and operational efficiency.</p>
+                    <div class="links">
+                        <a href="https://github.com/prashant2007-wq/Aaadhar-Enrollment-Dashboard" class="link-btn" target="_blank">GitHub</a>
+                        <a href="https://aaadhar-enrollment-dashboard-9aao.vercel.app/" class="link-btn" target="_blank">Live Demo →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Music Genre Classifier</h3>
+                    <p class="subtitle">Deep Learning Audio Classification</p>
+                    <p class="description">End-to-end machine learning project that classifies music genres using audio features and neural networks. Demonstrates expertise in signal processing, feature extraction, and deep learning with TensorFlow/PyTorch.</p>
+                    <div class="links">
+                        <a href="https://github.com/prashant2007-wq/Music-Genre-Classifier" class="link-btn" target="_blank">GitHub</a>
+                        <a href="https://dummyrepo-ttf4nakzstjftykmpflxud.streamlit.app/" class="link-btn" target="_blank">Live Demo →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>UrbanEats - Food Delivery Platform</h3>
+                    <p class="subtitle">Full-Stack Web Application</p>
+                    <p class="description">Responsive web-based food and retail delivery platform enabling users to explore nearby restaurants, track orders in real-time, and enjoy seamless food-ordering experience. Built with React, Node.js, and MongoDB.</p>
+                    <div class="links">
+                        <a href="https://github.com/prashant2007-wq/UrbanEats" class="link-btn" target="_blank">GitHub</a>
+                        <a href="https://urban-eats-kappa.vercel.app/" class="link-btn" target="_blank">Live Demo →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Mini Version Control System</h3>
+                    <p class="subtitle">C Programming - Git-like VCS</p>
+                    <p class="description">A lightweight version control system built in C, demonstrating deep understanding of file systems, version management, and command-line interfaces. Supports basic git operations for tracking file changes.</p>
+                    <div class="links">
+                        <a href="https://github.com/prashant2007-wq/Mini-Version-Control" class="link-btn" target="_blank">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Newton Dashboard Clone</h3>
+                    <p class="subtitle">Web Dashboard UI/UX Implementation</p>
+                    <p class="description">A responsive dashboard clone inspired by Newton's design. Built with modern web technologies to showcase UI/UX implementation skills with smooth interactions and data visualization.</p>
+                    <div class="links">
+                        <a href="https://github.com/prashant2007-wq/NEWTON-DASHBOARD-CLONE-" class="link-btn" target="_blank">GitHub</a>
+                        <a href="https://newton-dashboard-clone-six.vercel.app/" class="link-btn" target="_blank">Live Demo →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SKILLS PAGE -->
+            <div id="skills" class="page">
+                <h1>> TECHNICAL SKILLS</h1>
+                <div class="section-divider"></div>
+
+                <h2>PROGRAMMING LANGUAGES</h2>
+                <div class="skill-grid">
+                    <div class="skill-tag">Python</div>
+                    <div class="skill-tag">Java</div>
+                    <div class="skill-tag">C++</div>
+                    <div class="skill-tag">JavaScript</div>
+                    <div class="skill-tag">TypeScript</div>
+                    <div class="skill-tag">SQL</div>
+                </div>
+
+                <h2>FRAMEWORKS & LIBRARIES</h2>
+                <div class="skill-grid">
+                    <div class="skill-tag">React.js</div>
+                    <div class="skill-tag">Node.js</div>
+                    <div class="skill-tag">TensorFlow</div>
+                    <div class="skill-tag">PyTorch</div>
+                    <div class="skill-tag">scikit-learn</div>
+                    <div class="skill-tag">Express.js</div>
+                </div>
+
+                <h2>TOOLS & PLATFORMS</h2>
+                <div class="skill-grid">
+                    <div class="skill-tag">Git & GitHub</div>
+                    <div class="skill-tag">Docker</div>
+                    <div class="skill-tag">MongoDB</div>
+                    <div class="skill-tag">PostgreSQL</div>
+                    <div class="skill-tag">VS Code</div>
+                    <div class="skill-tag">Linux</div>
+                </div>
+
+                <h2>SPECIALIZATIONS</h2>
+                <div class="skill-grid">
+                    <div class="skill-tag">Data Structures & Algorithms</div>
+                    <div class="skill-tag">Machine Learning</div>
+                    <div class="skill-tag">Deep Learning</div>
+                    <div class="skill-tag">Full-Stack Development</div>
+                    <div class="skill-tag">System Design</div>
+                    <div class="skill-tag">UI/UX Design</div>
+                </div>
+            </div>
+
+            <!-- CODING PAGE -->
+            <div id="coding" class="page">
+                <h1>> COMPETITIVE PROGRAMMING</h1>
+                <div class="section-divider"></div>
+
+                <h2>CODING PROFILES</h2>
+                <p class="description">Active in competitive programming communities. Regularly solve challenging problems and participate in contests to strengthen algorithmic thinking and problem-solving skills.</p>
+
+                <div class="project-card">
+                    <h3>🎯 LeetCode</h3>
+                    <p class="subtitle">Algorithm & Data Structure Challenges</p>
+                    <p class="description">Actively solving LeetCode problems across various difficulty levels. Mastering topics like arrays, linked lists, trees, graphs, dynamic programming, and more.</p>
+                    <div class="links">
+                        <a href="https://leetcode.com/u/xOIeZFMItu/" class="link-btn" target="_blank">Visit Profile →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>🥇 CodeChef</h3>
+                    <p class="subtitle">Competitive Programming Contests</p>
+                    <p class="description">Participating in CodeChef contests and practice problems. Building efficiency in writing optimized code and solving complex algorithmic challenges under time constraints.</p>
+                    <div class="links">
+                        <a href="https://www.codechef.com/users/praxxnnt_06" class="link-btn" target="_blank">Visit Profile →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>🚀 Codeforces</h3>
+                    <p class="subtitle">Competitive Programming Contests</p>
+                    <p class="description">Engaged in Codeforces contests known for their challenging problems and diverse problem-solving techniques. Strengthening skills in competitive algorithm implementation.</p>
+                    <div class="links">
+                        <a href="https://codeforces.com/profile/praxxnnt067" class="link-btn" target="_blank">Visit Profile →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTACT PAGE -->
+            <div id="contact" class="page">
+                <h1>> GET IN TOUCH</h1>
+                <div class="section-divider"></div>
+                
+                <h2>CONNECT WITH ME</h2>
+                <p class="description">I'm always interested in connecting with fellow developers, discussing new ideas, collaborating on projects, or exploring opportunities. Feel free to reach out!</p>
+
+                <h2>SOCIAL PROFILES</h2>
+                <div class="links">
+                    <a href="https://www.linkedin.com/in/prashant-s-bisht-27b846227/" class="link-btn" target="_blank">LinkedIn</a>
+                    <a href="https://github.com/prashant2007-wq" class="link-btn" target="_blank">GitHub</a>
+                    <a href="https://leetcode.com/u/xOIeZFMItu/" class="link-btn" target="_blank">LeetCode</a>
+                    <a href="https://www.codechef.com/users/praxxnnt_06" class="link-btn" target="_blank">CodeChef</a>
+                    <a href="https://codeforces.com/profile/praxxnnt067" class="link-btn" target="_blank">Codeforces</a>
+                </div>
+
+                <h2>EMAIL</h2>
+                <p class="description"><a href="mailto:prashantjee2025@gmail.com">prashantjee2025@gmail.com</a></p>
+
+                <div class="section-divider"></div>
+                <p class="description" style="text-align: center; margin-top: 30px; opacity: 0.7;">[ End of Portfolio | Created with 💻 by Prashant S Bisht ]</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remove active from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Add active to clicked nav item
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
