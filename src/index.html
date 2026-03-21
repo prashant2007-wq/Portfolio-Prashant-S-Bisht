@@ -59,6 +59,48 @@
       width: 256px;
     }
 
+    /* Overlay label to replace baked monitor branding text */
+    #monitor-brand-overlay {
+      position: absolute;
+      left: 50%;
+      top: 62%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      color: #1a1a1a;
+      text-align: center;
+      font-family: "Arial", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      z-index: 5;
+      text-shadow: 0 0 1px rgba(255, 255, 255, 0.25);
+      user-select: none;
+      line-height: 1.1;
+      opacity: 0.9;
+    }
+
+    #monitor-brand-overlay .name {
+      font-size: 16px;
+    }
+
+    #monitor-brand-overlay .tag {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+    }
+
+    @media only screen and (max-width: 768px) {
+      #monitor-brand-overlay {
+        top: 60%;
+      }
+
+      #monitor-brand-overlay .name {
+        font-size: 12px;
+      }
+
+      #monitor-brand-overlay .tag {
+        font-size: 8px;
+      }
+    }
+
     video {
       position: absolute;
       top: 0;
@@ -119,6 +161,10 @@
 <body>
   <div id="css"></div>
   <div id="webgl"></div>
+  <div id="monitor-brand-overlay" aria-hidden="true">
+    <div class="name">PRASHANT</div>
+    <div class="tag">PRAXXNNT_06</div>
+  </div>
   <div id="overlay"></div>
   <div id="ui-interactive"></div>
   <div id="ui"></div>
