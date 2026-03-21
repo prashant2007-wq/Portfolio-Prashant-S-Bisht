@@ -1,10 +1,16 @@
 {
-    "repository": "#",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/prashant2007-wq/Portfolio-Prashant-S-Bisht.git"
+    },
     "license": "UNLICENSED",
     "scripts": {
-        "start": "node server/index.ts",
+        "start": "ts-node --transpile-only server/index.ts",
         "build": "webpack --config ./bundler/webpack.prod.js",
         "dev": "webpack serve --config ./bundler/webpack.dev.js"
+    },
+    "overrides": {
+        "ip": "^2.0.1"
     },
     "dependencies": {
         "@babel/core": "^7.16.12",
@@ -15,7 +21,6 @@
         "babel-loader": "^8.2.3",
         "bezier-easing": "^2.1.0",
         "body-parser": "^1.20.0",
-        "camera-controls": "^1.34.2",
         "clean-webpack-plugin": "^4.0.0",
         "compression": "^1.7.4",
         "copy-webpack-plugin": "^10.2.4",
@@ -30,7 +35,7 @@
         "gsap": "^3.9.1",
         "html-loader": "^3.1.0",
         "html-webpack-plugin": "^5.5.0",
-        "ip": "^1.1.5",
+        "ip": "^2.0.1",
         "lil-gui": "^0.16.0",
         "mini-css-extract-plugin": "^2.5.3",
         "nodemailer": "^6.7.3",
@@ -47,12 +52,13 @@
         "webpack-cli": "^4.9.2",
         "webpack-dev-server": "^4.7.3",
         "webpack-merge": "^5.8.0"
-    }, 
+    },
     "devDependencies": {
         "@babel/preset-typescript": "^7.16.7",
         "@types/react": "^17.0.43",
         "@types/react-dom": "^17.0.14",
         "@types/stats.js": "^0.17.0",
-        "@types/three": "^0.138.0"
+        "@types/three": "^0.138.0",
+        "ts-node": "^10.9.2"
     }
 }
