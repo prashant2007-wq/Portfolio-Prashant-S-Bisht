@@ -109,7 +109,7 @@ The portfolio includes a working contact form. The Express server uses **Nodemai
 
 ```env
 EMAIL_USER=your-email@example.com
-EMAIL_PASS=your-email-password
+EMAIL_PASS=your-email-password  
 ```
 
 ---
