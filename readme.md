@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🌐 Portfolio — Prashant S. Bisht
 
 A visually immersive personal portfolio website built with **Three.js**, **React**, and **TypeScript**, featuring real-time 3D graphics, custom GLSL shaders, and smooth animations — all bundled via Webpack and served with Express.
@@ -135,3 +136,6 @@ This project is licensed under the **MIT License** — see the [LICENSE.md](LICE
 ---
 
 > *Built with passion, pixels, and a fair bit of linear algebra.* 🎯
+=======
+
+>>>>>>> 03ad8f41403d826ce0730ac9f1b9e9e39ef01440
