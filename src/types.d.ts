@@ -13,13 +13,11 @@ type TextureResource = {
     type: 'texture';
     path: string;
 };
-
 type CubeTextureResource = {
     name: string;
     type: 'cubeTexture';
     path: string[];
 };
-
 type ModelResource = {
     name: string;
     type: 'gltfModel';
