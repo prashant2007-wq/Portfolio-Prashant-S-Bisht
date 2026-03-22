@@ -12,7 +12,7 @@ A visually immersive personal portfolio website built with **Three.js**, **React
 ## ✨ Features 
 
 - **3D Scene Rendering** — Powered by Three.js with custom GLSL vertex/fragment shaders
-- **Smooth Animations** — GSAP and Framer Motion for fluid UI transitions
+- **Smooth Animations** — GSAP and Framer Motion for fluid UI transitions 
 - **Camera Controls** — Interactive 3D navigation using `camera-controls`
 - **Contact Form** — Server-side email delivery via Nodemailer + Express
 - **Optimised Build** — Production-ready Webpack pipeline with code splitting and asset compression
