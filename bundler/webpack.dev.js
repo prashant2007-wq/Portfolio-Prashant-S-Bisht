@@ -11,7 +11,7 @@ const infoColor = (_message) =>
 
 module.exports = merge(
     commonConfiguration,
-     
+    {
         stats: 'errors-warnings',
         mode: 'development',
         infrastructureLogging:
