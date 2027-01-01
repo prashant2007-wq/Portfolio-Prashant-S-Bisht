@@ -6,7 +6,7 @@ interface InfoOverlayProps {
     visible: boolean;
 }
 
-const NAME_TEXT = 'Prashant Bisht';
+const NAME_TEXT = 'PRASHANT S BISHT';
 const TITLE_TEXT = 'B.Tech AI/ML | Developer';
 const MULTIPLIER = 1;
 

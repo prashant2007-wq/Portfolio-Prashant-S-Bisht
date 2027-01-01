@@ -3,27 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prashant Bisht - Portfolio</title>
-    <!-- Modern Typography from Google Fonts -->
+    <title>PRASHANT S BISHT - Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #080b11;
-            --bg-secondary: #0f1422;
-            --sidebar-width: 220px;
-            --accent-primary: #6366f1; /* Indigo */
-            --accent-secondary: #06b6d4; /* Cyan */
-            --accent-success: #10b981; /* Emerald */
+            --bg-primary: #05070d;
+            --bg-secondary: #0b101d;
+            --sidebar-width: 224px;
+            --accent-primary: #6366f1;
+            --accent-secondary: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-purple: #a855f7;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --glass-bg: rgba(15, 23, 42, 0.45);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --glass-hover: rgba(255, 255, 255, 0.03);
-            --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
-            --glow-indigo: 0 0 20px rgba(99, 102, 241, 0.25);
-            --glow-cyan: 0 0 20px rgba(6, 182, 212, 0.25);
+            --text-dim: #64748b;
+            --glass-bg: rgba(15, 23, 42, 0.42);
+            --glass-bg-strong: rgba(17, 25, 46, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.09);
+            --glass-border-bright: rgba(255, 255, 255, 0.18);
+            --glass-hover: rgba(255, 255, 255, 0.05);
+            --card-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.78);
+            --glow-indigo: 0 0 24px rgba(99, 102, 241, 0.28);
+            --glow-cyan: 0 0 24px rgba(6, 182, 212, 0.25);
         }
 
         * {
@@ -33,1026 +37,1415 @@
         }
 
         body {
-            background: radial-gradient(circle at 50% 50%, #0c1020 0%, var(--bg-primary) 100%);
+            background:
+                radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.18) 0%, transparent 42%),
+                radial-gradient(circle at 86% 82%, rgba(6, 182, 212, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 55% 40%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                linear-gradient(160deg, #05070d 0%, #090e1a 55%, #05070d 100%);
             color: var(--text-main);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 13.5px;
             line-height: 1.6;
             overflow: hidden;
             height: 100vh;
+            position: relative;
+        }
+
+        /* Ambient animated glass orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+            animation: floatOrb 14s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 320px;
+            height: 320px;
+            background: rgba(99, 102, 241, 0.24);
+            top: -80px;
+            left: 160px;
+        }
+
+        .orb-2 {
+            width: 280px;
+            height: 280px;
+            background: rgba(6, 182, 212, 0.2);
+            bottom: -70px;
+            right: 80px;
+            animation-delay: -6s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(24px, 18px) scale(1.08); }
         }
 
         .container {
             display: flex;
             height: 100vh;
+            position: relative;
+            z-index: 1;
         }
 
-        /* Sidebar Styling */
+        /* Glassmorphic Sidebar */
         .sidebar {
             width: var(--sidebar-width);
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            background: rgba(10, 15, 28, 0.62);
+            backdrop-filter: blur(24px) saturate(160%);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
             border-right: 1px solid var(--glass-border);
-            padding: 30px 15px;
+            padding: 24px 14px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             overflow-y: auto;
             z-index: 10;
+            box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.04);
         }
 
         .sidebar-brand {
             font-family: 'Outfit', sans-serif;
             font-weight: 800;
-            font-size: 20px;
-            background: linear-gradient(135deg, var(--text-main) 0%, var(--text-muted) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 30px;
-            padding: 0 12px;
-            letter-spacing: -0.5px;
+            font-size: 15px;
+            letter-spacing: 0.04em;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            padding: 12px 12px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(6, 182, 212, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.12);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
+            box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
         }
 
-        .sidebar-brand::before {
-            content: '';
-            display: inline-block;
+        .brand-dot {
             width: 8px;
             height: 8px;
-            background: var(--accent-primary);
+            background: var(--accent-emerald);
             border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-emerald);
+            flex-shrink: 0;
         }
 
         .nav-item {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
+            gap: 11px;
+            padding: 10px 14px;
             cursor: pointer;
             border-radius: 10px;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
             color: var(--text-muted);
             font-family: 'Outfit', sans-serif;
             font-weight: 500;
-            font-size: 14px;
+            font-size: 13.5px;
             border: 1px solid transparent;
+            user-select: none;
         }
 
         .nav-item svg {
-            width: 18px;
-            height: 18px;
+            width: 17px;
+            height: 17px;
             stroke-width: 2;
-            transition: stroke 0.25s;
+            flex-shrink: 0;
         }
 
         .nav-item:hover {
             color: var(--text-main);
-            background: var(--glass-hover);
-            border-color: rgba(255, 255, 255, 0.04);
-            transform: translateX(4px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.08);
+            transform: translateX(3px);
         }
 
         .nav-item.active {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%);
             color: var(--text-main);
-            border-color: rgba(99, 102, 241, 0.2);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(6, 182, 212, 0.14));
+            border-color: rgba(99, 102, 241, 0.45);
+            box-shadow: 0 6px 18px -6px rgba(99, 102, 241, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16);
         }
 
-        .nav-item.active svg {
-            stroke: var(--accent-primary);
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Content Panel Styling */
+        .sidebar-footer .status-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-emerald);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        /* Main Content Area */
         .content {
             flex: 1;
-            padding: 40px;
+            padding: 34px 40px;
             overflow-y: auto;
-            background: transparent;
             scroll-behavior: smooth;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+        }
+
+        .content::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.22);
         }
 
         .page {
             display: none;
-            animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            max-width: 900px;
-            margin: 0 auto;
+            animation: fadeSlideIn 0.28s ease-out forwards;
+            max-width: 960px;
         }
 
         .page.active {
             display: block;
         }
 
-        @keyframes slideUpFade {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Typography & Headings */
+        /* Typography & Headers */
         h1 {
             font-family: 'Outfit', sans-serif;
             font-weight: 800;
             font-size: 32px;
-            letter-spacing: -1px;
-            margin-bottom: 6px;
-            background: linear-gradient(135deg, var(--text-main) 0%, #a5b4fc 100%);
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        .gradient-title {
+            background: linear-gradient(135deg, #ffffff 0%, #c7d2fe 45%, #67e8f9 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .gradient-title {
-            background: linear-gradient(135deg, #a5b4fc 0%, var(--accent-primary) 50%, var(--accent-secondary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            color: var(--accent-secondary);
+            letter-spacing: 0.02em;
+            margin-bottom: 18px;
         }
 
         h2 {
             font-family: 'Outfit', sans-serif;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 18px;
-            margin-top: 35px;
-            margin-bottom: 20px;
             color: var(--text-main);
+            margin: 26px 0 14px;
             display: flex;
             align-items: center;
             gap: 10px;
-            border-bottom: 1px solid var(--glass-border);
-            padding-bottom: 8px;
         }
 
         h2::before {
             content: '';
-            display: inline-block;
             width: 4px;
-            height: 16px;
-            background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary));
-            border-radius: 2px;
+            height: 18px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
         }
 
         h3 {
             font-family: 'Outfit', sans-serif;
-            font-weight: 600;
-            font-size: 15px;
+            font-weight: 700;
+            font-size: 16px;
             color: var(--text-main);
-            margin-bottom: 4px;
-        }
-
-        .subtitle {
-            color: var(--accent-secondary);
-            font-weight: 500;
-            font-size: 14px;
-            margin-bottom: 12px;
-            font-family: 'Outfit', sans-serif;
-        }
-
-        .description {
-            color: var(--text-muted);
-            margin-bottom: 20px;
-            line-height: 1.7;
-            font-size: 13.5px;
         }
 
         .section-divider {
             height: 1px;
-            background: linear-gradient(to right, var(--glass-border) 0%, transparent 100%);
-            margin: 25px 0;
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.45), rgba(6, 182, 212, 0.25), transparent);
+            margin-bottom: 22px;
         }
 
-        /* Glassmorphic Panel Layouts */
+        /* Glassmorphism Cards & Panels */
         .glass-panel {
             background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
             border: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-border-bright);
             border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 20px;
-            box-shadow: var(--card-shadow);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 20px 22px;
+            box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
         }
 
         .glass-panel:hover {
-            border-color: rgba(99, 102, 241, 0.25);
-            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.8), var(--glow-indigo);
-            transform: translateY(-2px);
+            border-color: rgba(99, 102, 241, 0.35);
+            box-shadow: var(--card-shadow), var(--glow-indigo);
         }
 
-        /* Button Styling */
+        .description {
+            color: #cbd5e1;
+            font-size: 13.5px;
+            line-height: 1.65;
+        }
+
+        /* Action Links / Pills */
         .links {
             display: flex;
-            gap: 12px;
-            margin: 24px 0;
             flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0 8px;
         }
 
         .link-btn {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            padding: 10px 18px;
-            text-decoration: none;
-            cursor: pointer;
-            border-radius: 12px;
-            font-weight: 500;
-            font-family: 'Outfit', sans-serif;
-            font-size: 13px;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            font-size: 12.5px;
+            transition: all 0.2s ease;
+            cursor: pointer;
         }
 
         .link-btn svg {
-            width: 14px;
-            height: 14px;
-            stroke-width: 2;
+            width: 15px;
+            height: 15px;
         }
 
         .link-btn:hover {
-            border-color: var(--accent-primary);
-            color: #fff;
-            background: rgba(99, 102, 241, 0.1);
-            box-shadow: var(--glow-indigo);
-            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.11);
+            border-color: rgba(6, 182, 212, 0.55);
+            transform: translateY(-2px);
+            box-shadow: var(--glow-cyan);
         }
 
         .link-btn.primary {
-            background: linear-gradient(135deg, var(--accent-primary) 0%, #4f46e5 100%);
-            border: none;
-            box-shadow: var(--glow-indigo);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(6, 182, 212, 0.78));
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.5);
         }
 
         .link-btn.primary:hover {
-            opacity: 0.95;
-            box-shadow: 0 0 25px rgba(99, 102, 241, 0.4);
+            filter: brightness(1.1);
+            box-shadow: 0 10px 24px -4px rgba(6, 182, 212, 0.55);
         }
 
-        /* Stats Section */
-        .stats {
+        /* Stats Grid */
+        .stats-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin: 25px 0;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
         }
 
         .stat-box {
-            background: rgba(15, 23, 42, 0.35);
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--glass-border);
-            padding: 20px;
+            border-top: 1px solid var(--glass-border-bright);
             border-radius: 14px;
-            text-align: center;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
+            padding: 16px 18px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
         .stat-box:hover {
-            border-color: rgba(6, 182, 212, 0.25);
-            box-shadow: var(--glow-cyan);
-            transform: translateY(-2px);
-        }
-
-        .stat-box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(to right, transparent, var(--accent-secondary), transparent);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .stat-box:hover::before {
-            opacity: 1;
+            transform: translateY(-3px);
+            border-color: rgba(6, 182, 212, 0.45);
         }
 
         .stat-number {
-            font-size: 32px;
             font-family: 'Outfit', sans-serif;
             font-weight: 800;
-            background: linear-gradient(135deg, #fff 0%, var(--accent-secondary) 100%);
+            font-size: 26px;
+            background: linear-gradient(135deg, #ffffff 0%, #67e8f9 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 2px;
+            line-height: 1.1;
+            margin-bottom: 4px;
         }
 
         .stat-label {
-            color: var(--text-muted);
             font-size: 12px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        /* Skill Grid & Tags */
-        .skill-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-            gap: 10px;
-            margin-top: 15px;
-            margin-bottom: 25px;
-        }
-
-        .skill-tag {
-            background: rgba(15, 23, 42, 0.3);
-            border: 1px solid var(--glass-border);
             color: var(--text-muted);
-            padding: 10px 14px;
-            border-radius: 10px;
-            font-size: 12.5px;
             font-weight: 500;
-            text-align: center;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            font-family: 'Outfit', sans-serif;
         }
 
-        .skill-tag:hover {
-            background: rgba(99, 102, 241, 0.08);
-            border-color: rgba(99, 102, 241, 0.3);
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
-            transform: scale(1.02);
-        }
-
-        /* Timeline and Project Cards */
-        .timeline {
-            position: relative;
-            padding-left: 24px;
-            margin-top: 20px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 6px;
-            bottom: 6px;
-            width: 2px;
-            background: linear-gradient(to bottom, var(--accent-primary) 0%, var(--glass-border) 100%);
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 24px;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: -29px;
-            top: 6px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--bg-primary);
-            border: 2px solid var(--accent-primary);
-            box-shadow: var(--glow-indigo);
-            z-index: 2;
-        }
-
-        .timeline-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 14px;
-            padding: 20px;
-            transition: all 0.3s;
-        }
-
-        .timeline-card:hover {
-            border-color: rgba(99, 102, 241, 0.2);
-            box-shadow: var(--glow-indigo);
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .project-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            padding: 22px;
-            border-radius: 16px;
-            box-shadow: var(--card-shadow);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
-        .project-card:hover {
-            border-color: rgba(99, 102, 241, 0.25);
-            box-shadow: var(--glow-indigo);
-            transform: translateY(-3px);
-        }
-
-        .project-card-header {
-            margin-bottom: 12px;
-        }
-
-        .project-card-body {
-            flex-grow: 1;
-        }
-
-        .project-card-footer {
-            margin-top: 18px;
-            display: flex;
-            gap: 10px;
-        }
-
-        /* Profile details */
+        /* Profile Section */
         .profile-section {
             display: flex;
+            gap: 22px;
             align-items: center;
-            gap: 30px;
-            margin: 25px 0;
-            flex-wrap: wrap;
+            margin-bottom: 22px;
         }
 
         .profile-img-container {
-            position: relative;
-            width: 150px;
-            height: 150px;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: var(--card-shadow);
-        }
-
-        .profile-img-container::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            pointer-events: none;
+            width: 96px;
+            height: 96px;
+            border-radius: 18px;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            flex-shrink: 0;
+            box-shadow: var(--glow-indigo);
         }
 
         .profile-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s;
+            border-radius: 15px;
+            display: block;
         }
 
-        .profile-img-container:hover .profile-img {
-            transform: scale(1.05);
+        /* Timeline / Experience Cards */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
-        .profile-details {
-            flex: 1;
-            min-width: 250px;
+        .exp-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-border-bright);
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: var(--card-shadow);
         }
 
-        /* Scrollbar Styling */
-        .content::-webkit-scrollbar,
-        .sidebar::-webkit-scrollbar {
-            width: 6px;
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
         }
 
-        .content::-webkit-scrollbar-track,
-        .sidebar::-webkit-scrollbar-track {
-            background: transparent;
+        .exp-org {
+            font-size: 12.5px;
+            color: var(--accent-secondary);
+            font-weight: 600;
+            margin-top: 2px;
         }
 
-        .content::-webkit-scrollbar-thumb,
-        .sidebar::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
-        }
-
-        .content::-webkit-scrollbar-thumb:hover,
-        .sidebar::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.25);
-        }
-
-        /* Dynamic coding profile accents */
-        .platform-card {
-            border-top: 3px solid var(--accent-primary);
-        }
-        .platform-card.leetcode {
-            border-top-color: #ffa116;
-        }
-        .platform-card.leetcode:hover {
-            border-color: #ffa116;
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 161, 22, 0.15);
-        }
-        .platform-card.codechef {
-            border-top-color: #8b4513;
-        }
-        .platform-card.codechef:hover {
-            border-color: #8b4513;
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(139, 69, 19, 0.15);
-        }
-        .platform-card.codeforces {
-            border-top-color: #3182ce;
-        }
-        .platform-card.codeforces:hover {
-            border-color: #3182ce;
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(49, 130, 206, 0.15);
-        }
-
-        /* Footer info */
-        .footer-note {
-            text-align: center;
-            margin-top: 40px;
+        .date-badge {
+            font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.16);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            color: #c7d2fe;
+            white-space: nowrap;
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 16px;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        .bullet-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent-secondary);
+            font-weight: 700;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-border-bright);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(6, 182, 212, 0.45);
+            box-shadow: var(--card-shadow), var(--glow-cyan);
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .tech-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 6px;
+        }
+
+        .project-actions .link-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* Open Source Section */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .filter-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
             color: var(--text-muted);
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-chip:hover {
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .filter-chip.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(6, 182, 212, 0.22));
+            border-color: rgba(6, 182, 212, 0.6);
+            color: #ffffff;
+        }
+
+        .oss-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+
+        .oss-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-border-bright);
+            border-radius: 13px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .oss-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(168, 85, 247, 0.45);
+        }
+
+        .oss-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .oss-repo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            color: #e2e8f0;
+            text-decoration: none;
+        }
+
+        .oss-repo:hover {
+            color: var(--accent-secondary);
+            text-decoration: underline;
+        }
+
+        .status-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-merged {
+            background: rgba(168, 85, 247, 0.18);
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            color: #e9d5ff;
+        }
+
+        .status-review {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.42);
+            color: #a7f3d0;
+        }
+
+        .oss-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .skill-group {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-border-bright);
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+
+        .skill-group h3 {
+            font-size: 14px;
+            color: var(--accent-secondary);
+            margin-bottom: 10px;
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            font-size: 12px;
+            color: var(--text-dim);
+            text-align: center;
         }
 
         .footer-note a {
             color: var(--accent-secondary);
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .footer-note a:hover {
             text-decoration: underline;
         }
+
+        @media (max-width: 720px) {
+            .sidebar {
+                width: 170px;
+                padding: 16px 10px;
+            }
+            .content {
+                padding: 22px 18px;
+            }
+            .profile-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
     </style>
 </head>
 <body>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
     <div class="container">
         <!-- Sidebar Navigation -->
-        <div class="sidebar">
-            <div class="sidebar-brand">Prashant</div>
-            
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-dot"></span>
+                <span>PRASHANT S BISHT</span>
+            </div>
+
             <div class="nav-item active" onclick="showPage('home', this)">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                Home
+                Overview
             </div>
-            <div class="nav-item" onclick="showPage('about', this)">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                About
-            </div>
-            <div class="nav-item" onclick="showPage('experience', this)">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                Experience
+            <div class="nav-item" onclick="showPage('opensource', this)">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></svg>
+                Open Source
             </div>
             <div class="nav-item" onclick="showPage('projects', this)">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18 22 12 16 6"/><path d="m8 6-6 6 6 6"/><path d="m14.5 4-5 16"/></svg>
                 Projects
             </div>
+            <div class="nav-item" onclick="showPage('experience', this)">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                Experience
+            </div>
             <div class="nav-item" onclick="showPage('skills', this)">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 15h3"/><path d="M1 9h3"/><path d="M1 15h3"/></svg>
-                Skills
+                Skills &amp; CP
             </div>
-            <div class="nav-item" onclick="showPage('coding', this)">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                Coding
+            <div class="nav-item" onclick="showPage('about', this)">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                About &amp; Edu
             </div>
             <div class="nav-item" onclick="showPage('contact', this)">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 Contact
             </div>
-        </div>
 
-        <!-- Content Area -->
-        <div class="content">
-            
-            <!-- HOME PAGE -->
-            <div id="home" class="page active">
-                <h1 class="gradient-title">Prashant S Bisht</h1>
-                <p class="subtitle">B.Tech CSE (AI & ML) | Full-Stack Developer</p>
+            <div class="sidebar-footer">
+                <div class="status-row">● SDE-1 Ready</div>
+                <div>IST (UTC+5:30)</div>
+                <div>prashant2007-wq</div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content">
+
+            <!-- OVERVIEW / HOME -->
+            <section id="home" class="page active">
+                <h1 class="gradient-title">PRASHANT S BISHT</h1>
+                <p class="subtitle">Aspiring SDE-1 • B.Tech CSE (AI &amp; ML) • Full-Stack &amp; Open Source Engineer</p>
                 <div class="section-divider"></div>
-                
+
                 <div class="glass-panel">
-                    <p class="description" style="margin-bottom: 0; font-size: 14.5px;">
-                        Welcome to my digital portfolio. I am a passionate software developer and competitive programmer with strong specialization in Artificial Intelligence, Machine Learning, and scalable Full-Stack web architectures. Explore my engineering journey, technical competencies, and project profiles below.
+                    <p class="description">
+                        B.Tech CSE (AI &amp; ML) undergraduate at <strong>Rishihood University (Newton School of Technology)</strong> skilled in
+                        <strong>TypeScript, Python, C++, Java, and Next.js</strong>. I build scalable distributed web apps, privacy-first WebRTC/Socket.IO systems,
+                        and ML pipelines with automated testing, CI/CD validation, and <strong>110+ upstream open-source PRs</strong> (58 merged across Apache, OpenCode IIITA, Owncast, and ecosystem tools).
                     </p>
                 </div>
 
                 <div class="links">
-                    <a href="https://www.linkedin.com/in/prashant-s-bisht-27b846227/" class="link-btn primary" target="_blank">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                        LinkedIn
-                    </a>
-                    <a href="https://github.com/prashant2007-wq" class="link-btn" target="_blank">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                        GitHub
-                    </a>
-                    <a href="https://leetcode.com/u/xOIeZFMItu/" class="link-btn" target="_blank">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><path d="m8 6-6 6 6 6"/></svg>
-                        LeetCode
-                    </a>
-                    <a href="https://www.codechef.com/users/praxxnnt_06" class="link-btn" target="_blank">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6Z"/></svg>
-                        CodeChef
-                    </a>
-                    <a href="https://codeforces.com/profile/praxxnnt067" class="link-btn" target="_blank">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M12 16h.01"/><path d="M12 12h.01"/><path d="M12 8h.01"/><path d="M12 4h.01"/></svg>
-                        Codeforces
-                    </a>
+                    <a href="https://github.com/prashant2007-wq" class="link-btn primary" target="_blank">GitHub (prashant2007-wq)</a>
+                    <a href="https://www.linkedin.com/in/prashant-s-bisht-27b846227/" class="link-btn" target="_blank">LinkedIn</a>
+                    <a href="https://leetcode.com/u/praxxnnt_06/" class="link-btn" target="_blank">LeetCode (1593)</a>
+                    <a href="https://www.codechef.com/users/praxxnnt_06" class="link-btn" target="_blank">CodeChef 3★ (1669)</a>
+                    <a href="https://codeforces.com/profile/praxxnnt067" class="link-btn" target="_blank">Codeforces (1237)</a>
+                    <a href="mailto:prashantjee2025@gmail.com" class="link-btn">Email</a>
                 </div>
 
-                <h2>Quick Stats</h2>
-                <div class="stats">
+                <h2>Engineering Snapshot</h2>
+                <div class="stats-grid">
                     <div class="stat-box">
-                        <div class="stat-number">10+</div>
-                        <div class="stat-label">Projects Built</div>
+                        <div class="stat-number">110+</div>
+                        <div class="stat-label">Total GitHub PRs (58 Merged)</div>
                     </div>
                     <div class="stat-box">
-                        <div class="stat-number">500+</div>
-                        <div class="stat-label">DSA Problems Solved</div>
+                        <div class="stat-number">300+</div>
+                        <div class="stat-label">LeetCode Solved (Max 1641)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">1674</div>
+                        <div class="stat-label">CodeChef Peak (3★)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">Top 1500</div>
+                        <div class="stat-label">The Big Code 2026 Round 2</div>
                     </div>
                 </div>
-            </div>
 
-            <!-- ABOUT PAGE -->
-            <div id="about" class="page">
-                <h1>About Me</h1>
+                <h2>Featured Highlights</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-top">
+                            <h3>Zlip — AI PR Triage Copilot</h3>
+                            <span class="project-badge">Next.js 15 + Gemini</span>
+                        </div>
+                        <p class="description">Deterministic 5-step AI pull-request triage copilot with HMAC GitHub webhooks, Redis idempotency, Zod contracts, and a Shift+Z Obsidian Glass radial action wheel.</p>
+                        <div class="project-actions">
+                            <a href="https://github.com/prashant2007-wq/zlip" class="link-btn" target="_blank">Code</a>
+                            <a href="https://zlip-delta.vercel.app" class="link-btn primary" target="_blank">Live Demo</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-top">
+                            <h3>Blinq — WebRTC &amp; Messaging</h3>
+                            <span class="project-badge">99/100 Lighthouse</span>
+                        </div>
+                        <p class="description">Privacy-first real-time messaging, voice notes, and contacts-only HD WebRTC calling in an npm workspaces monorepo with 12.1 kB JS landing route &amp; QR-scan login.</p>
+                        <div class="project-actions">
+                            <a href="https://github.com/prashant2007-wq/Blinq" class="link-btn" target="_blank">Code</a>
+                            <a href="https://blinq-kappa.vercel.app" class="link-btn primary" target="_blank">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OPEN SOURCE CONTRIBUTIONS -->
+            <section id="opensource" class="page">
+                <h1>Open Source &amp; Merged PRs</h1>
+                <p class="subtitle">110+ Pull Requests • 58 Merged • Apache, Meshery, Accord Project, OpenCode IIITA &amp; More</p>
                 <div class="section-divider"></div>
-                
-                <div class="profile-section">
-                    <div class="profile-img-container">
-                        <img src="../images/profile.jpg" alt="Prashant Bisht" class="profile-img">
+
+                <div class="filter-bar">
+                    <button class="filter-chip active" onclick="filterOSS('all', this)">All Orgs (35+ Repos)</button>
+                    <button class="filter-chip" onclick="filterOSS('merged', this)">Merged PRs (58)</button>
+                    <button class="filter-chip" onclick="filterOSS('apache', this)">Apache Software Foundation</button>
+                    <button class="filter-chip" onclick="filterOSS('opencode', this)">OpenCode IIITA (25+ Merged)</button>
+                    <button class="filter-chip" onclick="filterOSS('ecosystem', this)">CNCF / Accord / Community</button>
+                </div>
+
+                <div class="oss-grid" id="oss-grid">
+                    <!-- Apache -->
+                    <div class="oss-card" data-cats="apache merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/apache/opendal" target="_blank">apache/opendal</a>
+                            <span class="status-pill status-merged">1 Merged</span>
+                        </div>
+                        <p class="oss-desc">Shipped lightweight Web HTTP transport for <code>wasm32</code> targets (PR #10346).</p>
                     </div>
-                    <div class="profile-details">
-                        <h3>Prashant S Bisht</h3>
-                        <p class="subtitle">Competitive Programmer & Engineer</p>
+                    <div class="oss-card" data-cats="apache merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/apache/gravitino-mcp-gateway" target="_blank">apache/gravitino-mcp-gateway</a>
+                            <span class="status-pill status-merged">1 Merged • 2 PRs</span>
+                        </div>
+                        <p class="oss-desc">Contributed fixes and gateway enhancements to Apache Gravitino's MCP authentication gateway.</p>
+                    </div>
+                    <div class="oss-card" data-cats="apache merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/apache/beam" target="_blank">apache/beam</a>
+                            <span class="status-pill status-merged">1 Merged</span>
+                        </div>
+                        <p class="oss-desc">Merged upstream contribution in Apache Beam's unified batch &amp; streaming SDK.</p>
+                    </div>
+                    <div class="oss-card" data-cats="apache merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/apache/shenyu-website" target="_blank">apache/shenyu-website</a>
+                            <span class="status-pill status-merged">1 Merged</span>
+                        </div>
+                        <p class="oss-desc">Merged documentation and web fixes for Apache ShenYu API Gateway.</p>
+                    </div>
+                    <div class="oss-card" data-cats="apache merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/apache/airflow-site" target="_blank">apache/airflow-site</a>
+                            <span class="status-pill status-merged">1 Merged • 2 PRs</span>
+                        </div>
+                        <p class="oss-desc">Contributed and merged site/docs improvements for Apache Airflow.</p>
+                    </div>
+                    <div class="oss-card" data-cats="apache">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/apache/pulsar" target="_blank">apache/pulsar</a>
+                            <span class="status-pill status-review">2 In Review</span>
+                        </div>
+                        <p class="oss-desc">Isolated per-test mocks and drained event loop in <code>AcknowledgementsGroupingTrackerTest</code>.</p>
+                    </div>
+                    <div class="oss-card" data-cats="apache">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/apache/tvm" target="_blank">apache/tvm</a>
+                            <span class="status-pill status-review">In Review</span>
+                        </div>
+                        <p class="oss-desc">[Relax][ONNX] Added support for <code>training_mode</code> and bool mask in Dropout (PR #21350).</p>
+                    </div>
+                    <div class="oss-card" data-cats="apache">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/apache/wicket" target="_blank">apache/wicket</a>
+                            <span class="status-pill status-review">Active PR</span>
+                        </div>
+                        <p class="oss-desc">Contributed upstream fix to Apache Wicket component-based Java web framework.</p>
+                    </div>
+                    <div class="oss-card" data-cats="apache">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/apache/doris-mcp-server" target="_blank">apache/doris-mcp-server</a>
+                            <span class="status-pill status-review">Active PR</span>
+                        </div>
+                        <p class="oss-desc">Added Claude Code plugin &amp; systemd service deployment recipes (PR #270).</p>
+                    </div>
+                    <div class="oss-card" data-cats="apache">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/apache/gravitino" target="_blank">apache/gravitino</a>
+                            <span class="status-pill status-review">Active PR</span>
+                        </div>
+                        <p class="oss-desc">Trusted data discovery and governance feature implementation (#15977).</p>
+                    </div>
+                    <div class="oss-card" data-cats="apache">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/apache/maka" target="_blank">apache/maka</a>
+                            <span class="status-pill status-review">Active PR</span>
+                        </div>
+                        <p class="oss-desc">Upstream contribution to Apache Maka (Incubating) agent workspace.</p>
+                    </div>
+
+                    <!-- Ecosystem / CNCF / Accord -->
+                    <div class="oss-card" data-cats="ecosystem">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/meshery/meshery" target="_blank">meshery/meshery</a>
+                            <span class="status-pill status-review">3 Active PRs</span>
+                        </div>
+                        <p class="oss-desc">Fixed UI error reporting across PatternServiceFormCore, notification summaries &amp; catalog filters.</p>
+                    </div>
+                    <div class="oss-card" data-cats="ecosystem">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/accordproject/apap" target="_blank">accordproject/apap</a>
+                            <span class="status-pill status-review">2 Active PRs</span>
+                        </div>
+                        <p class="oss-desc">Base64-encoded WASM logic scripts in <code>extractTemplateForDatabase</code> + protocol fixes.</p>
+                    </div>
+                    <div class="oss-card" data-cats="ecosystem">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/accordproject/template-engine" target="_blank">accordproject/template-engine</a>
+                            <span class="status-pill status-review">1 Active PR</span>
+                        </div>
+                        <p class="oss-desc">TemplateMark to AgreementMark engine &amp; cicero-template-library contributions.</p>
+                    </div>
+                    <div class="oss-card" data-cats="ecosystem merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/owncast/owncast" target="_blank">owncast/owncast</a>
+                            <span class="status-pill status-merged">1 Merged</span>
+                        </div>
+                        <p class="oss-desc">Merged upstream contribution to self-hosted live video streaming &amp; chat platform.</p>
+                    </div>
+                    <div class="oss-card" data-cats="ecosystem">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/zulip/zulip" target="_blank">zulip/zulip</a>
+                            <span class="status-pill status-review">Active PR</span>
+                        </div>
+                        <p class="oss-desc">Contributed upstream fix to Zulip open-source team chat.</p>
+                    </div>
+                    <div class="oss-card" data-cats="ecosystem">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/darkreader/darkreader" target="_blank">darkreader/darkreader</a>
+                            <span class="status-pill status-review">2 Active PRs</span>
+                        </div>
+                        <p class="oss-desc">Browser extension site-fix and theme engine contributions.</p>
+                    </div>
+                    <div class="oss-card" data-cats="ecosystem">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/sonic-net/sonic-sairedis" target="_blank">sonic-net/sonic-sairedis</a>
+                            <span class="status-pill status-review">Active PR</span>
+                        </div>
+                        <p class="oss-desc">SAI object interface to Redis database contribution for SONiC networking.</p>
+                    </div>
+                    <div class="oss-card" data-cats="ecosystem merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/im-anishraj/arnio" target="_blank">im-anishraj/arnio</a>
+                            <span class="status-pill status-merged">1 Merged</span>
+                        </div>
+                        <p class="oss-desc">Merged contribution to C++-accelerated Python CSV data quality toolkit.</p>
+                    </div>
+                    <div class="oss-card" data-cats="ecosystem merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/0-Shimanshu/ADIUVARE" target="_blank">0-Shimanshu/ADIUVARE</a>
+                            <span class="status-pill status-merged">1 Merged</span>
+                        </div>
+                        <p class="oss-desc">Merged PR for risk-scoring security layer for FastAPI, Flask, and Django.</p>
+                    </div>
+                    <div class="oss-card" data-cats="ecosystem merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/Dharanish-AM/Logara-AI" target="_blank">Dharanish-AM/Logara-AI</a>
+                            <span class="status-pill status-merged">2 Merged</span>
+                        </div>
+                        <p class="oss-desc">Merged 2 PRs for AI log analysis and workflow enhancements.</p>
+                    </div>
+
+                    <!-- OpenCode IIIT Allahabad -->
+                    <div class="oss-card" data-cats="opencode merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/opencodeiiita/CP-Chronicles" target="_blank">opencodeiiita/CP-Chronicles</a>
+                            <span class="status-pill status-merged">6 Merged</span>
+                        </div>
+                        <p class="oss-desc">6 merged PRs (+1 in CP-Chronicles-2.0) for competitive programming solutions &amp; tooling.</p>
+                    </div>
+                    <div class="oss-card" data-cats="opencode merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/opencodeiiita/PuppetMon" target="_blank">opencodeiiita/PuppetMon</a>
+                            <span class="status-pill status-merged">3 Merged</span>
+                        </div>
+                        <p class="oss-desc">3 merged PRs for interactive crowd-controlled browser game streaming platform.</p>
+                    </div>
+                    <div class="oss-card" data-cats="opencode merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/opencodeiiita/TheLastHand" target="_blank">opencodeiiita/TheLastHand</a>
+                            <span class="status-pill status-merged">2 Merged</span>
+                        </div>
+                        <p class="oss-desc">2 merged PRs for card-based tower-defense roguelike game.</p>
+                    </div>
+                    <div class="oss-card" data-cats="opencode merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/opencodeiiita/DING" target="_blank">opencodeiiita/DING</a>
+                            <span class="status-pill status-merged">2 Merged</span>
+                        </div>
+                        <p class="oss-desc">2 merged PRs in OpenCode'25 IIITA repository.</p>
+                    </div>
+                    <div class="oss-card" data-cats="opencode merged">
+                        <div class="oss-header">
+                            <a class="oss-repo" href="https://github.com/opencodeiiita" target="_blank">opencodeiiita/* (18+ Repos)</a>
+                            <span class="status-pill status-merged">18+ Merged</span>
+                        </div>
+                        <p class="oss-desc">Merged PRs in Shakkei, DisasterLens, Tartarus, lumen-browser, RAGUnderPressure, Stupefy, TripMate, TrustBid, EventChain, Loktantra, Celestial_Vision, Blob, Echo, MotionKit, AppCosmos (4 PRs).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROJECTS -->
+            <section id="projects" class="page">
+                <h1>Flagship Projects</h1>
+                <p class="subtitle">Production-grade full-stack, AI/ML, WebRTC &amp; cartographic systems</p>
+                <div class="section-divider"></div>
+
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-top">
+                            <h3>Zlip</h3>
+                            <span class="project-badge">AI PR Copilot</span>
+                        </div>
+                        <p class="description">Deterministic 5-step AI pull-request triage copilot with HMAC-verified GitHub webhooks, Redis SETNX deduplication, noise-filtered diff chunking, conditional Slack routing, and a Shift+Z radial action wheel.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Next.js 15</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Gemini</span>
+                            <span class="tech-tag">Zod</span>
+                            <span class="tech-tag">Redis</span>
+                            <span class="tech-tag">Prisma</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/prashant2007-wq/zlip" class="link-btn" target="_blank">Code URL</a>
+                            <a href="https://zlip-delta.vercel.app" class="link-btn primary" target="_blank">Hosted URL</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-top">
+                            <h3>PinProof</h3>
+                            <span class="project-badge">Cartographic Intel</span>
+                        </div>
+                        <p class="description">Real-time hyperlocal neighbourhood due-diligence platform exposing street-level risks (flooding, air quality, water/power, schools, transit claims) using 5 live public APIs, 3-location comparison, and a 5-year INR cost calculator.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Next.js 16</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Tailwind v4</span>
+                            <span class="tech-tag">Leaflet</span>
+                            <span class="tech-tag">OpenStreetMap</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/prashant2007-wq/PinProof" class="link-btn" target="_blank">Code URL</a>
+                            <a href="https://pinproof-eta.vercel.app" class="link-btn primary" target="_blank">Hosted URL</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-top">
+                            <h3>Blinq</h3>
+                            <span class="project-badge">12.1 kB JS • 99 LH</span>
+                        </div>
+                        <p class="description">Privacy-first real-time messaging, voice notes, and contacts-only HD WebRTC calling platform in an npm workspaces monorepo with shared Zod contracts and 2-min TTL cryptographic QR-scan web login.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Next.js 15</span>
+                            <span class="tech-tag">Express</span>
+                            <span class="tech-tag">Prisma</span>
+                            <span class="tech-tag">Socket.IO</span>
+                            <span class="tech-tag">LiveKit</span>
+                            <span class="tech-tag">Redis</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/prashant2007-wq/Blinq" class="link-btn" target="_blank">Code URL</a>
+                            <a href="https://blinq-kappa.vercel.app" class="link-btn primary" target="_blank">Hosted URL</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-top">
+                            <h3>Swiggy Pool</h3>
+                            <span class="project-badge">Campus AI</span>
+                        </div>
+                        <p class="description">Mobile-first glassmorphic campus group ordering app where hostel mates pool cravings to drop delivery fees (₹49 → FREE), split bills via 1-tap UPI, and build optimal carts with Budget Bhai AI (Swiggy MCP).</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Swiggy MCP</span>
+                            <span class="tech-tag">Recharts</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/prashant2007-wq/swiggy" class="link-btn" target="_blank">Code URL</a>
+                            <a href="https://swiggy-eight-iota.vercel.app" class="link-btn primary" target="_blank">Hosted URL</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-top">
+                            <h3>UrbanEats</h3>
+                            <span class="project-badge">Full-Stack Web</span>
+                        </div>
+                        <p class="description">Responsive food and retail delivery web application featuring nearby restaurant discovery, real-time order status tracking, and end-to-end checkout flow validation.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Responsive Web</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/prashant2007-wq/UrbanEats" class="link-btn" target="_blank">Code URL</a>
+                            <a href="https://urban-eats-kappa.vercel.app" class="link-btn primary" target="_blank">Hosted URL</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-top">
+                            <h3>Systems &amp; ML Lab</h3>
+                            <span class="project-badge">C / Python / Data</span>
+                        </div>
+                        <p class="description">Collection of systems &amp; ML builds: Phishing Detection ML pipeline, Aadhaar Enrollment Analytics Dashboard, custom C Memory Allocator, and Mini Version Control system.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">C</span>
+                            <span class="tech-tag">scikit-learn</span>
+                            <span class="tech-tag">Data Viz</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/prashant2007-wq/phishing-detection" class="link-btn" target="_blank">Phishing ML</a>
+                            <a href="https://github.com/prashant2007-wq/memory-allocator" class="link-btn" target="_blank">Allocator</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXPERIENCE & INTERNSHIPS -->
+            <section id="experience" class="page">
+                <h1>Experience &amp; Leadership</h1>
+                <p class="subtitle">Open Source Administration, Mentorship &amp; Campus AI Evangelism</p>
+                <div class="section-divider"></div>
+
+                <div class="timeline">
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3>Contributor &amp; Project Admin</h3>
+                                <div class="exp-org">OpenCode’25 — IIIT Allahabad</div>
+                            </div>
+                            <span class="date-badge">Dec 2025 – Present</span>
+                        </div>
+                        <ul class="bullet-list">
+                            <li>Engineered frontend, UI/UX, and full-stack feature enhancements across 18+ open-source repositories using HTML, CSS, JavaScript, and TypeScript.</li>
+                            <li>Collaborated via GitHub PRs, enforcing code quality checks, automated linting, and regression testing.</li>
+                        </ul>
+                    </div>
+
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3>Student Ambassador (Internship)</h3>
+                                <div class="exp-org">Google Gemini</div>
+                            </div>
+                            <span class="date-badge">Aug 2025 – Dec 2025</span>
+                        </div>
+                        <ul class="bullet-list">
+                            <li>Organized campus AI initiatives and led hands-on technical workshops on Gemini APIs and modern developer workflows.</li>
+                            <li>Partnered with college festivals and student organizers to coordinate technical sessions and developer outreach.</li>
+                        </ul>
+                    </div>
+
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3>Project Admin</h3>
+                                <div class="exp-org">GirlScript Summer of Code (GSSoC)</div>
+                            </div>
+                            <span class="date-badge">Jul 2025 – Dec 2025</span>
+                        </div>
+                        <ul class="bullet-list">
+                            <li>Reviewed pull requests, mentored open-source contributors, and triaged issues across web and UI/UX repositories.</li>
+                            <li>Shipped bug fixes, documentation, and features using structured Git workflows and automated testing.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>Certifications &amp; Programs</h2>
+                <div class="projects-grid">
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3>Data Analytics Job Simulation</h3>
+                                <div class="exp-org">Deloitte Australia (Forage)</div>
+                            </div>
+                            <span class="date-badge">Jun 2025</span>
+                        </div>
+                        <p class="description">Built Tableau dashboards and Excel classification models via forensic technology &amp; data analysis for engineering insights.</p>
+                    </div>
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3>Eureka! Junior</h3>
+                                <div class="exp-org">E-Cell IIT Bombay</div>
+                            </div>
+                            <span class="date-badge">Jan 2025</span>
+                        </div>
+                        <p class="description">Completed structured training in product ideation, business modeling, market research, and technical startup pitching.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SKILLS & COMPETITIVE PROGRAMMING -->
+            <section id="skills" class="page">
+                <h1>Skills &amp; Competitive Programming</h1>
+                <p class="subtitle">Algorithms, Distributed Systems, Full-Stack &amp; AI/ML Stack</p>
+                <div class="section-divider"></div>
+
+                <div class="skills-grid">
+                    <div class="skill-group">
+                        <h3>Languages</h3>
+                        <div class="tech-tags">
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">C++</span>
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">C</span>
+                            <span class="tech-tag">HTML / CSS</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Frameworks &amp; AI/ML</h3>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Next.js 15/16</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Express</span>
+                            <span class="tech-tag">Socket.IO</span>
+                            <span class="tech-tag">Prisma</span>
+                            <span class="tech-tag">Tailwind CSS</span>
+                            <span class="tech-tag">TensorFlow</span>
+                            <span class="tech-tag">PyTorch</span>
+                            <span class="tech-tag">scikit-learn</span>
+                            <span class="tech-tag">Generative AI</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Databases, Cloud &amp; Tools</h3>
+                        <div class="tech-tags">
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">Redis</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">LiveKit (WebRTC)</span>
+                            <span class="tech-tag">Docker</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">Tableau</span>
+                            <span class="tech-tag">Git / GitHub</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Core CS</h3>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Data Structures &amp; Algorithms</span>
+                            <span class="tech-tag">System Design</span>
+                            <span class="tech-tag">REST / WebSocket APIs</span>
+                            <span class="tech-tag">Distributed Systems</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Competitive Programming Profiles</h2>
+                <div class="projects-grid">
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <h3>CodeChef</h3>
+                            <span class="date-badge">3★ • 1669 (Max 1674)</span>
+                        </div>
+                        <p class="description">Consistent Div-2/Div-3 contest solver. Qualified Round 2 (Top 1500) in The Big Code 2026 &amp; Round 1 in TCS CodeVita.</p>
+                        <div class="links"><a href="https://www.codechef.com/users/praxxnnt_06" class="link-btn" target="_blank">View CodeChef</a></div>
+                    </div>
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <h3>LeetCode</h3>
+                            <span class="date-badge">1593 (Max 1641) • 300+ Solved</span>
+                        </div>
+                        <p class="description">Strong command over dynamic programming, graphs, trees, sliding window, and greedy optimization.</p>
+                        <div class="links"><a href="https://leetcode.com/u/praxxnnt_06/" class="link-btn" target="_blank">View LeetCode</a></div>
+                    </div>
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <h3>Codeforces</h3>
+                            <span class="date-badge">Max Rating 1237</span>
+                        </div>
+                        <p class="description">Regular participant in Codeforces Div. 2/3 rounds focusing on constructive algorithms and math.</p>
+                        <div class="links"><a href="https://codeforces.com/profile/praxxnnt067" class="link-btn" target="_blank">View Codeforces</a></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABOUT & EDUCATION -->
+            <section id="about" class="page">
+                <h1>About &amp; Education</h1>
+                <div class="section-divider"></div>
+
+                <div class="glass-panel profile-section">
+                    <div class="profile-img-container">
+                        <img src="../images/profile.jpg" alt="PRASHANT S BISHT" class="profile-img">
+                    </div>
+                    <div>
+                        <h3>PRASHANT S BISHT</h3>
+                        <p class="subtitle" style="margin-bottom: 8px;">B.Tech CSE (AI &amp; ML) Undergraduate • Open Source Engineer</p>
                         <p class="description">
-                            I am a developer driven by logic, math, and the power of algorithms. My focus lies in solving complex backend problems, building robust full-stack applications, and training machine learning models. I enjoy competitive programming, which has honed my problem-solving speed and algorithmic optimization skills.
+                            I learn a system by reading its source, and I say thanks by shipping focused fixes upstream. Driven by clean architecture, type-safe end-to-end contracts, and competitive programming rigor.
                         </p>
                     </div>
                 </div>
 
                 <h2>Education</h2>
-                
                 <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-card">
-                            <h3>Bachelor of Technology (AI & ML)</h3>
-                            <p class="subtitle" style="margin-bottom: 6px;">Rishihood University · 2025 - 2029</p>
-                            <p class="description" style="margin-bottom: 0;">
-                                Specializing in Artificial Intelligence and Machine Learning. Deeply diving into algorithms, mathematics for ML, neural networks, and scalable system design.
-                            </p>
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3>Bachelor of Technology (CSE – AI &amp; ML)</h3>
+                                <div class="exp-org">Rishihood University (Newton School of Technology)</div>
+                            </div>
+                            <span class="date-badge">2025 – 2029 • Pursuing</span>
                         </div>
                     </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-card">
-                            <h3>Intermediate (Class XII)</h3>
-                            <p class="subtitle" style="margin-bottom: 6px;">New Era School · 2024 - 2025</p>
-                            <p class="description" style="margin-bottom: 0;">
-                                Grade: 80.4%. Focused on Science with Mathematics.
-                            </p>
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3>Intermediate (Class XII)</h3>
+                                <div class="exp-org">New Era School</div>
+                            </div>
+                            <span class="date-badge">2024 – 2025 • 80.4%</span>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- EXPERIENCE PAGE -->
-            <div id="experience" class="page">
-                <h1>Professional Experience</h1>
-                <div class="section-divider"></div>
-
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-card">
-                            <h3>🚀 Frontend Developer</h3>
-                            <p class="subtitle" style="margin-bottom: 6px;">EduLinkUp · Internship</p>
-                            <p class="subtitle" style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Feb 2026 - Present · Remote</p>
-                            <p class="description" style="margin-bottom: 0;">
-                                Developing responsive and user-friendly frontend interfaces for an educational linking platform. Collaborating with cross-functional design and backend teams to deliver high-fidelity user experiences.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-card">
-                            <h3>📊 Project Administrator & Contributor</h3>
-                            <p class="subtitle" style="margin-bottom: 6px;">Data Science Club, VIT Bhopal · DSCWoC'26</p>
-                            <p class="subtitle" style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Jan 2026 - Present · Remote</p>
-                            <p class="description" style="margin-bottom: 0;">
-                                Leading and contributing to data science projects. Managing milestones, conducting code reviews for contributors, and hosting mentoring sessions to guide students through GitHub workflows.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-card">
-                            <h3>🛰️ Product Team Member</h3>
-                            <p class="subtitle" style="margin-bottom: 6px;">Society for Aerospace and Space Technology</p>
-                            <p class="subtitle" style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Nov 2025 - Present · Hybrid</p>
-                            <p class="description" style="margin-bottom: 0;">
-                                Active member of the software product team. Contributing to aerospace technology initiatives, designing dashboard visuals, and programming telemetry interfaces.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-card">
-                            <h3>👩‍💻 Project Administrator & Contributor</h3>
-                            <p class="subtitle" style="margin-bottom: 6px;">GirlScript Summer of Code</p>
-                            <p class="subtitle" style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Jul 2025 - Dec 2025 · Remote</p>
-                            <p class="description" style="margin-bottom: 0;">
-                                Served as Project Administrator managing issues and reviewing PRs for open-source repositories. Acted as a Core Contributor, fixing bugs, refactoring UI scripts, and writing comprehensive docs.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-card">
-                            <h3>🔵 Google Student Ambassador</h3>
-                            <p class="subtitle" style="margin-bottom: 6px;">Google · Campus Ambassador</p>
-                            <p class="subtitle" style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Aug 2025 - Dec 2025</p>
-                            <p class="description" style="margin-bottom: 0;">
-                                Promoted Google developer programs on campus. Organized workshops, conducted awareness sessions on Google technologies, and organized hackathons.
-                            </p>
+                    <div class="exp-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3>Matriculation (Class X)</h3>
+                                <div class="exp-org">St Marys Convent School</div>
+                            </div>
+                            <span class="date-badge">2022 – 2023 • 91.2%</span>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <h2>Highlights & Awards</h2>
-                <div class="glass-panel" style="margin-top: 15px;">
-                    <h3 style="color: var(--accent-secondary); margin-bottom: 8px;">🏆 Big Code Advancement</h3>
-                    <p class="description" style="margin-bottom: 0;">
-                        Advanced to Round 1 in the Big Code Competition, showcasing rapid algorithmic problem solving and code efficiency optimization.
-                    </p>
-                </div>
-            </div>
-
-            <!-- PROJECTS PAGE -->
-            <div id="projects" class="page">
-                <h1>Featured Projects</h1>
-                <div class="section-divider"></div>
-
-                <div class="project-grid">
-                    <!-- Project 1 -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <h3>Phishing Detection System</h3>
-                            <p class="subtitle" style="margin-bottom: 0;">AI Maliciousness Classifier</p>
-                        </div>
-                        <div class="project-card-body">
-                            <p class="description" style="font-size: 12.5px; margin-bottom: 0;">
-                                Intelligent classifier verifying URLs for malicious phishing attacks. Evaluates patterns, domain registries, and SSL status using machine learning algorithms.
-                            </p>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://github.com/prashant2007-wq/phishing-detection" class="link-btn" target="_blank">Code</a>
-                            <a href="https://phishing-detection-6yci.vercel.app/" class="link-btn primary" target="_blank">Demo</a>
-                        </div>
-                    </div>
-
-                    <!-- Project 2 -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <h3>Aadhar Analytics Dashboard</h3>
-                            <p class="subtitle" style="margin-bottom: 0;">Data Science & Insights</p>
-                        </div>
-                        <div class="project-card-body">
-                            <p class="description" style="font-size: 12.5px; margin-bottom: 0;">
-                                Interactive analytics platform mapping demographic enrollment trends and updating anomalies. Incorporates predictive indicators to optimize queue and resource utilization.
-                            </p>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://github.com/prashant2007-wq/Aaadhar-Enrollment-Dashboard" class="link-btn" target="_blank">Code</a>
-                            <a href="https://aaadhar-enrollment-dashboard-9aao.vercel.app/" class="link-btn primary" target="_blank">Demo</a>
-                        </div>
-                    </div>
-
-                    <!-- Project 3 -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <h3>Music Genre Classifier</h3>
-                            <p class="subtitle" style="margin-bottom: 0;">Audio Signal Processing</p>
-                        </div>
-                        <div class="project-card-body">
-                            <p class="description" style="font-size: 12.5px; margin-bottom: 0;">
-                                Neural Network classifier processing audio spectrograms to group tracks into genres. Uses feature extraction techniques built with TensorFlow.
-                            </p>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://github.com/prashant2007-wq/Music-Genre-Classifier" class="link-btn" target="_blank">Code</a>
-                            <a href="https://dummyrepo-ttf4nakzstjftykmpflxud.streamlit.app/" class="link-btn primary" target="_blank">Demo</a>
-                        </div>
-                    </div>
-
-                    <!-- Project 4 -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <h3>UrbanEats Delivery</h3>
-                            <p class="subtitle" style="margin-bottom: 0;">Full-Stack React App</p>
-                        </div>
-                        <div class="project-card-body">
-                            <p class="description" style="font-size: 12.5px; margin-bottom: 0;">
-                                Custom retail delivery platform mapping restaurants, processing orders, and tracking status. Built using React, Node.js, Express, and MongoDB.
-                            </p>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://github.com/prashant2007-wq/UrbanEats" class="link-btn" target="_blank">Code</a>
-                            <a href="https://urban-eats-kappa.vercel.app/" class="link-btn primary" target="_blank">Demo</a>
-                        </div>
-                    </div>
-
-                    <!-- Project 5 -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <h3>Mini Version Control System</h3>
-                            <p class="subtitle" style="margin-bottom: 0;">C System Programming</p>
-                        </div>
-                        <div class="project-card-body">
-                            <p class="description" style="font-size: 12.5px; margin-bottom: 0;">
-                                Command-line tool simulating basic Git logic. Manages commit hashes, log history, file snapshots, and basic rollbacks.
-                            </p>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://github.com/prashant2007-wq/Mini-Version-Control" class="link-btn" style="width: 100%; justify-content: center;" target="_blank">GitHub Code</a>
-                        </div>
-                    </div>
-
-                    <!-- Project 6 -->
-                    <div class="project-card">
-                        <div class="project-card-header">
-                            <h3>Newton Dashboard</h3>
-                            <p class="subtitle" style="margin-bottom: 0;">UI/UX Responsive Clone</p>
-                        </div>
-                        <div class="project-card-body">
-                            <p class="description" style="font-size: 12.5px; margin-bottom: 0;">
-                                Pixel-perfect responsive admin dashboard mockup. Highlights CSS visual layouts, grid patterns, charts, and smooth interactions.
-                            </p>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://github.com/prashant2007-wq/NEWTON-DASHBOARD-CLONE-" class="link-btn" target="_blank">Code</a>
-                            <a href="https://newton-dashboard-clone-six.vercel.app/" class="link-btn primary" target="_blank">Demo</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SKILLS PAGE -->
-            <div id="skills" class="page">
-                <h1>Technical Skills</h1>
-                <div class="section-divider"></div>
-
-                <h2>Programming Languages</h2>
-                <div class="skill-grid">
-                    <div class="skill-tag">Python</div>
-                    <div class="skill-tag">Java</div>
-                    <div class="skill-tag">C++</div>
-                    <div class="skill-tag">JavaScript</div>
-                    <div class="skill-tag">TypeScript</div>
-                    <div class="skill-tag">SQL</div>
-                </div>
-
-                <h2>Frameworks & Libraries</h2>
-                <div class="skill-grid">
-                    <div class="skill-tag">React.js</div>
-                    <div class="skill-tag">Node.js</div>
-                    <div class="skill-tag">Express.js</div>
-                    <div class="skill-tag">TensorFlow</div>
-                    <div class="skill-tag">PyTorch</div>
-                    <div class="skill-tag">scikit-learn</div>
-                </div>
-
-                <h2>Tools & Platforms</h2>
-                <div class="skill-grid">
-                    <div class="skill-tag">Git & GitHub</div>
-                    <div class="skill-tag">Docker</div>
-                    <div class="skill-tag">MongoDB</div>
-                    <div class="skill-tag">PostgreSQL</div>
-                    <div class="skill-tag">VS Code</div>
-                    <div class="skill-tag">Linux</div>
-                </div>
-
-                <h2>Specializations</h2>
-                <div class="skill-grid">
-                    <div class="skill-tag">Data Structures & Algorithms</div>
-                    <div class="skill-tag">Machine Learning</div>
-                    <div class="skill-tag">Deep Learning</div>
-                    <div class="skill-tag">Full-Stack Development</div>
-                    <div class="skill-tag">System Design</div>
-                    <div class="skill-tag">UI/UX Design</div>
-                </div>
-            </div>
-
-            <!-- CODING PAGE -->
-            <div id="coding" class="page">
-                <h1>Competitive Programming</h1>
-                <div class="section-divider"></div>
-                <p class="description">
-                    Solving algorithmic challenges and practicing code optimization regularly. These profiles track my continuous progress in computer science challenges.
-                </p>
-
-                <div class="project-grid" style="margin-top: 15px;">
-                    <!-- Leetcode -->
-                    <div class="project-card platform-card leetcode">
-                        <div class="project-card-header">
-                            <h3 style="color: #ffa116;">LeetCode</h3>
-                            <p class="subtitle" style="color: var(--text-muted); margin-bottom: 0;">Data Structures & Algorithms</p>
-                        </div>
-                        <div class="project-card-body">
-                            <p class="description" style="font-size: 12.5px; margin-bottom: 0;">
-                                Resolving problems daily. Focus areas include dynamic programming, graph traversals, and trees.
-                            </p>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://leetcode.com/u/xOIeZFMItu/" class="link-btn" style="width: 100%; justify-content: center;" target="_blank">Visit Profile</a>
-                        </div>
-                    </div>
-
-                    <!-- Codechef -->
-                    <div class="project-card platform-card codechef">
-                        <div class="project-card-header">
-                            <h3 style="color: #ffb88c;">CodeChef</h3>
-                            <p class="subtitle" style="color: var(--text-muted); margin-bottom: 0;">Speed & Accuracy Contests</p>
-                        </div>
-                        <div class="project-card-body">
-                            <p class="description" style="font-size: 12.5px; margin-bottom: 0;">
-                                Participating in timed weekly challenges to verify algorithmic complexity.
-                            </p>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://www.codechef.com/users/praxxnnt_06" class="link-btn" style="width: 100%; justify-content: center;" target="_blank">Visit Profile</a>
-                        </div>
-                    </div>
-
-                    <!-- Codeforces -->
-                    <div class="project-card platform-card codeforces">
-                        <div class="project-card-header">
-                            <h3 style="color: #63b3ed;">Codeforces</h3>
-                            <p class="subtitle" style="color: var(--text-muted); margin-bottom: 0;">Global Algorithmic Rounds</p>
-                        </div>
-                        <div class="project-card-body">
-                            <p class="description" style="font-size: 12.5px; margin-bottom: 0;">
-                                Engaging in competitive rounds. Strengthening logic, graph networks, and number theory.
-                            </p>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://codeforces.com/profile/praxxnnt067" class="link-btn" style="width: 100%; justify-content: center;" target="_blank">Visit Profile</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CONTACT PAGE -->
-            <div id="contact" class="page">
+            <!-- CONTACT -->
+            <section id="contact" class="page">
                 <h1>Get In Touch</h1>
                 <div class="section-divider"></div>
-                
+
                 <div class="glass-panel">
-                    <h3 style="margin-bottom: 10px;">Drop a Message</h3>
+                    <h3 style="margin-bottom: 8px;">Let's Build Something Impactful</h3>
                     <p class="description">
-                        I am always open to exploring collaborative open-source projects, machine learning research internships, full-stack building, or discussing clean system designs. Feel free to connect!
+                        Open to SDE-1 / Software Engineering internships, open-source collaborations, and AI/full-stack engineering roles.
                     </p>
-                    
-                    <div class="links" style="margin-top: 15px; margin-bottom: 15px;">
-                        <a href="mailto:prashantjee2025@gmail.com" class="link-btn primary">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                            Email: prashantjee2025@gmail.com
-                        </a>
+                    <div class="links" style="margin-top: 16px;">
+                        <a href="mailto:prashantjee2025@gmail.com" class="link-btn primary">Email: prashantjee2025@gmail.com</a>
+                        <a href="https://github.com/prashant2007-wq" class="link-btn" target="_blank">GitHub</a>
+                        <a href="https://www.linkedin.com/in/prashant-s-bisht-27b846227/" class="link-btn" target="_blank">LinkedIn</a>
                     </div>
                 </div>
 
                 <div class="footer-note">
-                    Portfolio designed & engineered by <a href="https://github.com/prashant2007-wq" target="_blank">Prashant S Bisht</a>
+                    Portfolio engineered by <a href="https://github.com/prashant2007-wq" target="_blank">PRASHANT S BISHT</a>
                 </div>
-            </div>
+            </section>
 
-        </div>
+        </main>
     </div>
 
-    <!-- SPA Script to toggle active tab -->
     <script>
         function showPage(pageId, element) {
-            // Hide all pages
-            document.querySelectorAll('.page').forEach(page => {
+            document.querySelectorAll('.page').forEach(function (page) {
                 page.classList.remove('active');
             });
-            
-            // Remove active status from all nav items
-            document.querySelectorAll('.nav-item').forEach(item => {
+            document.querySelectorAll('.nav-item').forEach(function (item) {
                 item.classList.remove('active');
             });
-            
-            // Show selected page
-            document.getElementById(pageId).classList.add('active');
-            
-            // Add active status to clicked nav item
-            element.classList.add('active');
+            var target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+            if (element) {
+                element.classList.add('active');
+            }
+        }
+
+        function filterOSS(category, btn) {
+            document.querySelectorAll('.filter-chip').forEach(function (chip) {
+                chip.classList.remove('active');
+            });
+            if (btn) {
+                btn.classList.add('active');
+            }
+            document.querySelectorAll('#oss-grid .oss-card').forEach(function (card) {
+                var cats = card.getAttribute('data-cats') || '';
+                if (category === 'all' || cats.indexOf(category) !== -1) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
         }
     </script>
 </body>

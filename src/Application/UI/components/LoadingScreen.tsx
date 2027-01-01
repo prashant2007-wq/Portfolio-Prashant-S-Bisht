@@ -149,16 +149,16 @@ const LoadingScreen: React.FC<LoadingProps> = () => {
                         <div style={styles.logoContainer}>
                             <div>
                                 <p style={styles.green}>
-                                    <b>Bisht,</b>{' '}
+                                    <b>PRASHANT</b>{' '}
                                 </p>
                                 <p style={styles.green}>
-                                    <b>Prashant Dev.</b>
+                                    <b>S BISHT</b>
                                 </p>
                             </div>
                         </div>
                         <div style={styles.headerInfo}>
                             <p>Released: 03/21/2026</p>
-                            <p>PBIOS (C)2026 Prashant Bisht,</p>
+                            <p>PBIOS (C)2026 PRASHANT S BISHT</p>
                         </div>
                     </div>
                     <div style={styles.body} className="loading-screen-body">
@@ -195,7 +195,7 @@ const LoadingScreen: React.FC<LoadingProps> = () => {
                             <p>
                                 All Content Loaded, launching{' '}
                                 <b style={styles.green}>
-                                    'Prashant Bisht Portfolio'
+                                    'PRASHANT S BISHT Portfolio'
                                 </b>{' '}
                                 V1.0
                             </p>
@@ -227,7 +227,7 @@ const LoadingScreen: React.FC<LoadingProps> = () => {
                     <p>But do enjoy what I have done so far :)</p>
                     <div style={styles.spacer} />
                     <div style={styles.spacer} /> */}
-                    <p>Prashant Bisht Portfolio 2025</p>
+                    <p>PRASHANT S BISHT Portfolio 2026</p>
                     {mobileWarning && (
                         <>
                             <br />

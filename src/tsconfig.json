@@ -1,6 +1,7 @@
 {
     "compilerOptions": {
         "target": "ES6",
+        "lib": ["ES2017", "DOM"],
         "moduleResolution": "node",
         "strict": true,
         "paths": {
@@ -8,6 +9,8 @@
         },
         "strictPropertyInitialization": false,
         "allowSyntheticDefaultImports": true,
+        "skipLibCheck": true,
+        "types": [],
         "jsx": "react",
     },
     "include": ["Application/*", "./*"],
